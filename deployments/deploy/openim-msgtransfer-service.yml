@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: openim-msgtransfer-service
+  namespace: openim
 spec:
   selector:
     app: openim-msgtransfer-server

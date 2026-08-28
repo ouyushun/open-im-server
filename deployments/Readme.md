@@ -29,7 +29,7 @@ In `openim-config.yml`, you need modify the following configurations:
 
 **discovery.yml**
 
-- `kubernetes.namespace`: default is `default`, you can change it to your namespace.
+- `kubernetes.namespace`: fixed to `openim`; namespaced resources in these manifests are also declared in `openim`.
 
 **mongodb.yml**
 
@@ -115,12 +115,12 @@ data:
 ### Apply the secret.
 
 ```shell
-kubectl apply -f redis-secret.yml -f minio-secret.yml -f mongo-secret.yml -f kafka-secret.yml
+kubectl apply -n openim -f redis-secret.yml -f minio-secret.yml -f mongo-secret.yml -f kafka-secret.yml
 ```
 
 ### Apply all config
 
-`kubectl apply -f ./openim-config.yml`
+`kubectl apply -n openim -f ./openim-config.yml`
 
 > Attation: If you use `default` namespace, you can excute `clusterRile.yml` to create a cluster role binding for default service account.
 >
@@ -135,7 +135,7 @@ kubectl apply -f redis-secret.yml -f minio-secret.yml -f mongo-secret.yml -f kaf
 > Note: Ensure that infrastructure services like MinIO, Redis, and Kafka are running before deploying the main applications.
 
 ```bash
-kubectl apply \
+kubectl apply -n openim \
   -f openim-api-deployment.yml \
   -f openim-api-service.yml \
   -f openim-crontask-deployment.yml \
@@ -167,22 +167,22 @@ After deploying the services, verify that everything is running smoothly:
 
 ```bash
 # Check the status of all pods
-kubectl get pods
+kubectl get pods -n openim
 
 # Check the status of services
-kubectl get svc
+kubectl get svc -n openim
 
 # Check the status of deployments
-kubectl get deployments
+kubectl get deployments -n openim
 
 # View all resources
-kubectl get all
+kubectl get all -n openim
 ```
 
 ### clean all
 
-`kubectl delete -f ./`
+`kubectl delete -n openim -f ./`
 
 ### Notes:
 
-- If you use a specific namespace for your deployment, be sure to append the -n <namespace> flag to your kubectl commands.
+- ClusterRole and ClusterRoleBinding are cluster-scoped and do not use `-n`; all other resources are deployed in the `openim` namespace.

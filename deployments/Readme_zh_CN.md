@@ -31,7 +31,7 @@ cd ./deployments/deploy/
 
 **discovery.yml**
 
-- `kubernetes.namespace`：默认值为 `default`，可以修改为实际使用的命名空间。
+- `kubernetes.namespace`：当前固定为 `openim`，部署清单中的 namespaced 资源也已统一声明为 `openim`。
 
 **mongodb.yml**
 
@@ -117,13 +117,13 @@ data:
 ### 应用 Secret
 
 ```shell
-kubectl apply -f redis-secret.yml -f minio-secret.yml -f mongo-secret.yml -f kafka-secret.yml
+kubectl apply -n openim -f redis-secret.yml -f minio-secret.yml -f mongo-secret.yml -f kafka-secret.yml
 ```
 
 ### 应用全部配置
 
 ```shell
-kubectl apply -f ./openim-config.yml
+kubectl apply -n openim -f ./openim-config.yml
 ```
 
 > 注意：如果使用 `default` 命名空间，可以应用 `clusterRole.yml`，为默认 ServiceAccount 创建 ClusterRoleBinding。
@@ -141,7 +141,7 @@ kubectl apply -f ./clusterRole.yml
 > 注意：部署主要应用之前，请确保 MinIO、Redis、Kafka 等基础组件已经正常运行。
 
 ```bash
-kubectl apply \
+kubectl apply -n openim \
   -f openim-api-deployment.yml \
   -f openim-api-service.yml \
   -f openim-crontask-deployment.yml \
@@ -173,24 +173,24 @@ kubectl apply \
 
 ```bash
 # 查看所有 Pod 的状态
-kubectl get pods
+kubectl get pods -n openim
 
 # 查看所有 Service
-kubectl get svc
+kubectl get svc -n openim
 
 # 查看所有 Deployment
-kubectl get deployments
+kubectl get deployments -n openim
 
 # 查看当前命名空间中的主要资源
-kubectl get all
+kubectl get all -n openim
 ```
 
 ### 清理资源
 
 ```shell
-kubectl delete -f ./
+kubectl delete -n openim -f ./
 ```
 
 ### 注意事项
 
-- 如果部署到指定的命名空间，请在 `kubectl` 命令后添加 `-n <namespace>` 参数。
+- ClusterRole 和 ClusterRoleBinding 是集群级资源，不需要添加 `-n`；其余资源统一部署在 `openim` 命名空间。

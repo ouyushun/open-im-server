@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: messagegateway-rpc-server
+  namespace: openim
 spec:
   replicas: 1
   selector:

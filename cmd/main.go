@@ -50,6 +50,7 @@ func init() {
 func main() {
 	var configPath string
 	flag.StringVar(&configPath, "c", "", "config path")
+
 	flag.Parse()
 	if configPath == "" {
 		_, _ = fmt.Fprintln(os.Stderr, "config path is empty")

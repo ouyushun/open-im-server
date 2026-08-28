@@ -30,7 +30,7 @@ var (
 
 // Build support specifical binary build.
 //
-// Example: `mage build openim-api openim-rpc-user seq`
+// Example: `mage build openim-api openim-rpc-user seq `
 func Build() {
 	flag.Parse()
 	bin := flag.Args()

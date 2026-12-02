@@ -78,7 +78,27 @@ func Start() {
 	})
 }
 
+// StartDev starts tools and services using config/config_dev.
+func StartDev() {
+	const configDir = "config/config_dev"
+	info, err := os.Stat(configDir)
+	if err != nil {
+		mageutil.PrintRed("Cannot load development config directory " + configDir + ": " + err.Error())
+		os.Exit(1)
+	}
+	if !info.IsDir() {
+		mageutil.PrintRed("Development config path is not a directory: " + configDir)
+		os.Exit(1)
+	}
+
+	startWithConfig(configDir)
+}
+
 func StartWithCustomConfig() {
+	startWithConfig(customConfigDir)
+}
+
+func startWithConfig(configDir string) {
 	mageutil.InitForSSC()
 	err := setMaxOpenFiles()
 	if err != nil {
@@ -95,7 +115,7 @@ func StartWithCustomConfig() {
 	config := &mageutil.PathOptions{
 		RootDir:   &customRootDir,
 		OutputDir: &customOutputDir,
-		ConfigDir: &customConfigDir,
+		ConfigDir: &configDir,
 	}
 
 	mageutil.WithSpinner("Starting with custom config...", func() {

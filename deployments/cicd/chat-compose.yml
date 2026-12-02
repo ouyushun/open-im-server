@@ -1,0 +1,21 @@
+name: openim-app
+
+# chat 业务层（chat-api / chat-rpc / admin-api / admin-rpc / bot-api / bot-rpc）
+# 同样走 host 网络，config 里的 localhost:10002、localhost:37017 等地址保持不变。
+services:
+  chat:
+    image: ${CHAT_IMAGE}
+    container_name: openim-chat
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - /opt/openim-chat/config:/openim-chat/config
+      - /opt/openim-deploy/logs/chat:/openim-chat/_output/logs
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 10008 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s

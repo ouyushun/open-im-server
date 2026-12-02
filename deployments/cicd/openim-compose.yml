@@ -1,0 +1,23 @@
+name: openim-app
+
+# OpenIM 服务端（13 个进程跑在一个容器里，由镜像内 `mage start` 拉起）
+# 使用 host 网络：容器直接占用宿主机 10001/10002 等端口，与原来的裸进程完全等价，
+# 因此 config 里所有 127.0.0.1:xxxxx 的地址都不需要改。
+services:
+  openim:
+    image: ${OPENIM_IMAGE}
+    container_name: openim-server
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - /opt/open-im-server/config:/openim-server/config
+      - /opt/open-im-server/components:/openim-server/components
+      - /opt/openim-deploy/logs/openim:/openim-server/_output/logs
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 10002 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s

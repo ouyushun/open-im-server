@@ -257,24 +257,24 @@ services:
     networks:
       - openim
 
-  # 前端已改为纯 Electron 桌面端（本地运行），服务端不再部署 web 前端容器
-  # 如需恢复：取消下面注释，并准备好 ./config/nginx-web-front.conf 与 ./webapp 目录
-  # （webapp 是 openim-electron-demo 的 dist 产物，约 40MB，不入库）
-  # openim-web-front:
-  #   image: ${OPENIM_WEB_FRONT_IMAGE}
-  #   container_name: openim-web-front
-  #   restart: always
-  #   ports:
-  #     - "11001:80"
-  #   volumes:
-  #     # 静态站点 + 反向代理到宿主机上的 openim-api / openim-chat / msggateway
-  #     - ./config/nginx-web-front.conf:/etc/nginx/conf.d/default.conf:ro
-  #     - ./webapp:/usr/share/nginx/html:ro
-  #   extra_hosts:
-  #     # Linux 下 docker 默认没有 host.docker.internal，需要显式映射
-  #     - "host.docker.internal:host-gateway"
-  #   networks:
-  #     - openim
+  # Web 前端：nginx 托管 electron demo 的 dist 产物，并反向代理到宿主机后端
+  # 页面与 nginx 配置都来自 ../openim-electron-demo，前端相关的东西集中在一个仓库
+  openim-web-front:
+    image: ${OPENIM_WEB_FRONT_IMAGE}
+    container_name: openim-web-front
+    restart: always
+    ports:
+      - "11001:80"
+    volumes:
+      # 反向代理配置：/api /chat /msg_gateway → 宿主机后端
+      - ../openim-electron-demo/config/nginx-web-front.conf:/etc/nginx/conf.d/default.conf:ro
+      # 前端页面：openim-electron-demo 执行 pnpm build 后的 dist 目录
+      - ../openim-electron-demo/dist:/usr/share/nginx/html:ro
+    extra_hosts:
+      # Linux 下 docker 默认没有 host.docker.internal，需要显式映射
+      - "host.docker.internal:host-gateway"
+    networks:
+      - openim
 
   livekit:
     image: ${LIVEKIT_IMAGE}

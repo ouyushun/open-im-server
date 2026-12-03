@@ -1,0 +1,30 @@
+# LiveKit 服务端配置（音视频通话）
+#
+# 与 chat/config/chat-rpc-chat.yml 的 liveKit.key / liveKit.secret 必须完全一致，
+# 否则 chat 服务签发的 token 会被 LiveKit 拒绝（表现为接听一直连不上）。
+#
+# 端口说明：
+#   7880/tcp  信令 WebSocket，客户端连 ws://<host>:7880
+#   7881/tcp  媒体走 TCP 的兜底通道（NAT 环境里通常只能开 TCP，靠这个能通）
+#   50000/udp 媒体主通道（单端口模式，避免映射一大段 UDP）
+#
+# 公网部署时这三个端口都要在防火墙 / 端口映射里放行。
+
+port: 7880
+
+rtc:
+  tcp_port: 7881
+  udp_port: 50000
+  # 通过 STUN 自动探测公网 IP，NAT 后面必须开启
+  use_external_ip: true
+
+room:
+  # 客户端带 token 进入不存在的房间时自动创建
+  auto_create: true
+
+keys:
+  # key: secret，需与 chat 配置一致
+  APIGPW3gnFTzqHH: 23ztfSqsfQ8hKkHzHTl3Z4bvaxro0snjk5jwbp5p6Q3
+
+logging:
+  level: info

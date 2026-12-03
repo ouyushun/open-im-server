@@ -257,14 +257,35 @@ services:
     networks:
       - openim
 
-  openim-web-front:
-    image: ${OPENIM_WEB_FRONT_IMAGE}
-    container_name: openim-web-front
+  # 前端已改为纯 Electron 桌面端（本地运行），服务端不再部署 web 前端容器
+  # 如需恢复：取消下面注释，并准备好 ./config/nginx-web-front.conf 与 ./webapp 目录
+  # （webapp 是 openim-electron-demo 的 dist 产物，约 40MB，不入库）
+  # openim-web-front:
+  #   image: ${OPENIM_WEB_FRONT_IMAGE}
+  #   container_name: openim-web-front
+  #   restart: always
+  #   ports:
+  #     - "11001:80"
+  #   volumes:
+  #     # 静态站点 + 反向代理到宿主机上的 openim-api / openim-chat / msggateway
+  #     - ./config/nginx-web-front.conf:/etc/nginx/conf.d/default.conf:ro
+  #     - ./webapp:/usr/share/nginx/html:ro
+  #   extra_hosts:
+  #     # Linux 下 docker 默认没有 host.docker.internal，需要显式映射
+  #     - "host.docker.internal:host-gateway"
+  #   networks:
+  #     - openim
+
+  livekit:
+    image: ${LIVEKIT_IMAGE}
+    container_name: livekit
     restart: always
-    ports:
-      - "11001:80"
-    networks:
-      - openim
+    # WebRTC 需要 1:1 的 UDP/TCP 端口，用 host 网络避免 docker NAT 干扰
+    # 对外端口：7880/tcp 信令、7881/tcp 媒体兜底、50000/udp 媒体主通道
+    network_mode: host
+    volumes:
+      - ./config/livekit.yaml:/livekit.yaml:ro
+    command: ["--config", "/livekit.yaml"]
 
   # openim-admin-front:
   #   image: ${OPENIM_ADMIN_FRONT_IMAGE}

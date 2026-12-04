@@ -11,7 +11,7 @@ internalAddress: localhost:10005
 # External address of the MinIO server, accessible from outside. Supports both HTTP and HTTPS using a domain name
 # Public TCP port 10005 must be forwarded to this server's MinIO port 10005.
 # Public reachability is required before using this URL in production.
-externalAddress: http://103.236.84.137:31005
+externalAddress: http://103.236.84.137:10005
 # Flag to enable or disable public read access to the bucket
 publicRead: false
 

@@ -265,9 +265,14 @@ services:
     restart: always
     ports:
       - "11001:80"
+      # 443 在部分机房被拦（TLS 握手被重置），11002 是实际可用的 HTTPS 端口
+      - "443:443"
+      - "11002:443"
     volumes:
       # 反向代理配置：/api /chat /msg_gateway → 宿主机后端
       - ../openim-electron-demo/config/nginx-web-front.conf:/etc/nginx/conf.d/default.conf:ro
+      # 自签名证书（getUserMedia 要求安全上下文，见 config/tls/README.md）
+      - ../openim-electron-demo/config/tls:/etc/nginx/tls:ro
       # 前端页面：openim-electron-demo 执行 pnpm build 后的 dist 目录
       - ../openim-electron-demo/dist:/usr/share/nginx/html:ro
     extra_hosts:

@@ -271,8 +271,10 @@ services:
     volumes:
       # 反向代理配置：/api /chat /msg_gateway → 宿主机后端
       - ../openim-electron-demo/config/nginx-web-front.conf:/etc/nginx/conf.d/default.conf:ro
-      # 自签名证书（getUserMedia 要求安全上下文，见 config/tls/README.md）
-      - ../openim-electron-demo/config/tls:/etc/nginx/tls:ro
+      # TLS 证书：存放在仓库外，不参与代码发布，避免每次 git pull 都撞未跟踪文件。
+      # 首次部署执行 openim-electron-demo/scripts/gen-tls-cert.sh 生成。
+      # nginx 在容器启动时读取，重签后重启容器即生效。
+      - ${TLS_DIR:-/etc/openim/tls}:/etc/nginx/tls:ro
       # 前端页面：openim-electron-demo 执行 pnpm build 后的 dist 目录
       - ../openim-electron-demo/dist:/usr/share/nginx/html:ro
     extra_hosts:

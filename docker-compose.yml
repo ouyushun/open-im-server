@@ -294,14 +294,14 @@ services:
       - ./config/livekit.yaml:/livekit.yaml:ro
     command: ["--config", "/livekit.yaml"]
 
-  # openim-admin-front:
-  #   image: ${OPENIM_ADMIN_FRONT_IMAGE}
-  #   container_name: openim-admin-front
-  #   restart: always
-  #   ports:
-  #     - "11002:80"
-  #   networks:
-  #     - openim
+  openim-admin-front:
+    image: ${OPENIM_ADMIN_FRONT_IMAGE}
+    container_name: openim-admin-front
+    restart: always
+    ports:
+      - "11002:80"
+    networks:
+      - openim
 
   prometheus:
     image: ${PROMETHEUS_IMAGE}

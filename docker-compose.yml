@@ -299,7 +299,7 @@ services:
     container_name: openim-admin-front
     restart: always
     ports:
-      - "11002:80"
+      - "11006:80"
     networks:
       - openim
 

@@ -16,7 +16,7 @@ prometheus:
   # It will only take effect when autoSetPorts is set to false.
   ports:
   # This address can be accessed via a browser
-  grafanaURL:
+  grafanaURL: http://103.236.80.50:13000/
 
 ratelimiter:
   # Whether to enable rate limiting
